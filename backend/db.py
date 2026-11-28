@@ -17,3 +17,24 @@ def get_connection():
         charset="utf8mb4",
         cursorclass=pymysql.cursors.DictCursor,
     )
+
+def fetch_all(sql, params=None):
+    """執行 SELECT，回傳所有資料列（list of dict）。"""
+    conn = get_connection()
+    try:
+        with conn.cursor() as cur:
+            cur.execute(sql, params)
+            return cur.fetchall()
+    finally:
+        conn.close()
+
+
+def fetch_one(sql, params=None):
+    """執行 SELECT，只回傳第一列；查無資料時回傳 None。"""
+    conn = get_connection()
+    try:
+        with conn.cursor() as cur:
+            cur.execute(sql, params)
+            return cur.fetchone()
+    finally:
+        conn.close()

@@ -1,11 +1,23 @@
 from datetime import datetime
 
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from db import get_connection
+from routers import catalog
 
 app = FastAPI(title="Moto Shop API")
+
+# 允許前端網頁（不同網址或 port）呼叫這個 API；開發階段先全部開放
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+app.include_router(catalog.router)
 
 
 @app.get("/api/health")
