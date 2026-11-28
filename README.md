@@ -4,7 +4,7 @@ A three-tier web application that helps motorcycle owners find parts that fit th
 
 Course project · Department of Computer Science and Engineering, National Chung Hsing University (Fall 2026)
 
-> **Status:** Design complete (database schema, API specification, system architecture). Implementation in progress; core features targeted for **Dec 4, 2026**, final demo on **Dec 22, 2026**.
+> **Status:** Design complete (database schema, API specification, system architecture). Backend skeleton is running with a working `/api/health` database round trip; remaining features are in progress. Core features targeted for **Dec 4, 2026**, final demo on **Dec 22, 2026**.
 
 ---
 
@@ -94,7 +94,15 @@ The full specification is in the [project plan](docs/project_plan_v3.pdf). Once 
 
 ## Getting Started
 
-**Database**
+### Prerequisites
+
+- Python 3.11+
+- MariaDB 10.6+ (or MySQL 8)
+- A SQL client such as HeidiSQL (optional)
+
+### 1. Database
+
+Create the database and tables, either by running `database/schema.sql` in HeidiSQL, or from the MariaDB command line at the repository root:
 
 ```sql
 CREATE DATABASE moto_shop DEFAULT CHARACTER SET utf8mb4;
@@ -102,7 +110,50 @@ USE moto_shop;
 SOURCE database/schema.sql;
 ```
 
-Backend and frontend setup instructions will be added as implementation progresses.
+### 2. Backend
+
+```bash
+cd backend
+python -m venv .venv
+
+# Windows
+.venv\Scripts\activate
+# macOS / Linux
+source .venv/bin/activate
+
+pip install -r requirements.txt
+```
+
+Copy `.env.example` to `.env` and fill in your own database credentials:
+
+```
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_USER=root
+DB_PASSWORD=your_password_here
+DB_NAME=moto_shop
+```
+
+`.env` is listed in `.gitignore` and must never be committed.
+
+### 3. Run
+
+```bash
+uvicorn main:app --reload
+```
+
+Open **http://127.0.0.1:8000/docs** and execute `GET /api/health`. A working setup returns:
+
+```json
+{
+  "status": "ok",
+  "database": "connected",
+  "tables": 15,
+  "server_time": "2026-11-28T23:38:30"
+}
+```
+
+Frontend setup instructions will be added as implementation progresses.
 
 ## Repository Structure
 
@@ -110,6 +161,6 @@ Backend and frontend setup instructions will be added as implementation progress
 moto_shop/
 ├── docs/        Project plan, ERD, Gantt chart, architecture diagram
 ├── database/    Schema (DDL) and seed data
-├── backend/     FastAPI application
+├── backend/     FastAPI application (main.py, db.py, requirements.txt)
 └── frontend/    Web client
 ```
