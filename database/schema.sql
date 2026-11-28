@@ -60,6 +60,7 @@ CREATE TABLE Part_fitments (
 CREATE TABLE Users (
                 user_id INT AUTO_INCREMENT NOT NULL,
                 user_name VARCHAR(30) NOT NULL,
+                email_verified BOOLEAN DEFAULT 0 NOT NULL,
                 user_pwd_hash VARCHAR(255) NOT NULL,
                 email VARCHAR(50) NOT NULL,
                 phone VARCHAR(15) NOT NULL,
@@ -72,6 +73,17 @@ CREATE TABLE Users (
 CREATE UNIQUE INDEX users_idx
  ON Users
  ( email );
+
+CREATE TABLE Email_verifications (
+                verification_id INT AUTO_INCREMENT NOT NULL,
+                code VARCHAR(6) NOT NULL,
+                attempts INT DEFAULT 0 NOT NULL,
+                expired_at DATETIME NOT NULL,
+                created_at DATETIME DEFAULT CURRENT_TIMESTAMP NOT NULL,
+                user_id INT NOT NULL,
+                PRIMARY KEY (verification_id)
+);
+
 
 CREATE TABLE Favorites (
                 user_id INT NOT NULL,
@@ -231,6 +243,12 @@ ON DELETE NO ACTION
 ON UPDATE NO ACTION;
 
 ALTER TABLE Favorites ADD CONSTRAINT users_favorites_fk
+FOREIGN KEY (user_id)
+REFERENCES Users (user_id)
+ON DELETE NO ACTION
+ON UPDATE NO ACTION;
+
+ALTER TABLE Email_verifications ADD CONSTRAINT users_email_verifications_fk
 FOREIGN KEY (user_id)
 REFERENCES Users (user_id)
 ON DELETE NO ACTION
