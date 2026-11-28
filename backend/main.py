@@ -5,7 +5,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from db import get_connection
-from routers import admin, auth, catalog, favorites, garage, reviews
+from routers import admin, auth, catalog, favorites, garage, maintenance, orders, reviews
 
 app = FastAPI(title="Moto Shop API")
 
@@ -22,10 +22,12 @@ app.include_router(catalog.router)
 app.include_router(garage.router)
 app.include_router(favorites.router)
 app.include_router(reviews.router)
+app.include_router(orders.router)
+app.include_router(maintenance.router)
 app.include_router(admin.router)
 
 
-@app.get("/api/health")
+@app.get("/api/health", tags=["System"])
 def health():
     """檢查後端與資料庫連線：回傳 moto_shop 裡有幾張資料表。"""
     try:
