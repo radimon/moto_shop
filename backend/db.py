@@ -1,4 +1,5 @@
 import os
+from contextlib import contextmanager
 
 import pymysql
 from dotenv import load_dotenv
@@ -18,6 +19,7 @@ def get_connection():
         cursorclass=pymysql.cursors.DictCursor,
     )
 
+
 def fetch_all(sql, params=None):
     """執行 SELECT，回傳所有資料列（list of dict）。"""
     conn = get_connection()
@@ -36,5 +38,20 @@ def fetch_one(sql, params=None):
         with conn.cursor() as cur:
             cur.execute(sql, params)
             return cur.fetchone()
+    finally:
+        conn.close()
+
+
+@contextmanager
+def transaction():
+    """把多個寫入包成一個交易：全部成功才 commit，任何一步出錯就全部 rollback。"""
+    conn = get_connection()
+    try:
+        with conn.cursor() as cur:
+            yield cur
+        conn.commit()
+    except Exception:
+        conn.rollback()
+        raise
     finally:
         conn.close()

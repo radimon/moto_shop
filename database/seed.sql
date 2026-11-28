@@ -1,6 +1,6 @@
 -- moto_shop seed data (fake data for development and demo)
 -- Run AFTER schema.sql, on empty tables.
--- Demo accounts: admin@motoshop.test / Admin@1234 (admin); edwin@example.com / Edwin@2026 (customer)
+-- Demo accounts: admin@example.com / Admin@1234 (admin); edwin@example.com / Edwin@2026 (customer)
 -- New accounts are created live through the sign-up page during the demo.
 
 SET NAMES utf8mb4;
@@ -193,8 +193,8 @@ INSERT INTO Part_fitments (part_id, model_id) VALUES
 
 -- Users (passwords are bcrypt hashes; demo accounts are pre-verified)
 INSERT INTO Users (user_id, user_name, email_verified, user_pwd_hash, email, phone, role, created_at) VALUES
-  (1, '系統管理員', 1, '$2b$12$FDtKXXfutAJjzhH5RqG8IOCSxP43kS3PKJ4LslbntGteRs.pdtxDO', 'admin@motoshop.test', '0900000000', 'admin', '2026-10-01 09:00:00'),
-  (2, 'Edwin', 1, '$2b$12$7UOwU8Q7B.bHKAc2tX1cVu9p.oyZazXqfDHuQHQ2EZO0GzXaYqK8.', 'edwin@example.com', '0912345678', 'customer', '2026-10-05 20:15:00');
+  (1, '系統管理員', 1, '$2b$12$LKc38o9sUY9o28zRn.2dt.XBUOmdpzH5CUABwUWTOFRlKZgXgmudG', 'admin@example.com', '0900000000', 'admin', '2026-10-01 09:00:00'),
+  (2, 'Edwin', 1, '$2b$12$OUmqn4leJE9dCeKv./7G3eYgHJnAMcyPLAp4ta8YhzUEBotJwNCR6', 'edwin@example.com', '0912345678', 'customer', '2026-10-05 20:15:00');
 
 INSERT INTO User_vehicles (vehicle_id, user_id, model_id, nickname, plate_number, purchase_date) VALUES
   (1, 2, 7, '小藍', 'ABC-1234', '2022-03-15'),
