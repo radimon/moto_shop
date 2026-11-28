@@ -5,7 +5,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from db import get_connection
-from routers import auth, catalog
+from routers import admin, auth, catalog, favorites, garage, reviews
 
 app = FastAPI(title="Moto Shop API")
 
@@ -19,6 +19,10 @@ app.add_middleware(
 
 app.include_router(auth.router)
 app.include_router(catalog.router)
+app.include_router(garage.router)
+app.include_router(favorites.router)
+app.include_router(reviews.router)
+app.include_router(admin.router)
 
 
 @app.get("/api/health")
