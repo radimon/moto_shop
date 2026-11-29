@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#25352c">
+<meta name="description" content="Moto Shop 機車零件商城與保養管理平台">
+<title>驗證 Email｜Moto Shop</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+<a href="#main" class="visually-hidden-focusable">跳至主要內容</a>
+<nav id="navbar" class="navbar navbar-expand-lg" aria-label="主要導覽">
+</nav>
+<main id="main" class="container">
+<div id="notice" role="alert" hidden>
+</div>
+<div class="auth-shell">
+<div class="panel">
+<div class="eyebrow">只差最後一步</div>
+<h1 class="mt-2">驗證你的 Email</h1>
+<p class="muted">驗證碼 10 分鐘內有效，連續輸入錯誤 5 次須重新寄送。</p>
+<form id="verify-form">
+<div class="mb-3">
+<label class="form-label" for="email">Email</label>
+<input id="email" class="form-control" type="email" required maxlength="50" autocomplete="email">
+</div>
+<div class="mb-3">
+<label class="form-label" for="code">6 位數驗證碼</label>
+<input id="code" class="form-control" required pattern="[0-9]{6}" maxlength="6" inputmode="numeric" autocomplete="one-time-code">
+</div>
+<button class="btn btn-dark w-100" type="submit">完成驗證</button>
+</form>
+<button id="resend" class="btn btn-outline-dark w-100 mt-3" type="button">重新寄送驗證碼</button>
+<p class="form-text mt-3">開發期間驗證碼顯示於後端終端機；使用共用後端時，請向後端負責人索取。</p>
+<a href="login.html">返回登入</a>
+</div>
+</div>
+</main>
+<footer>
+<div class="container">
+<span>MOTO SHOP ／ 機車零件・愛車保養</span>
+<span>讓每一趟出發，都更安心。</span>
+</div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+<script src="js/config.js">
+</script>
+<script src="js/api.js">
+</script>
+<script src="js/auth.js">
+</script>
+<script src="js/cart.js">
+</script>
+<script src="js/ui.js">
+</script>
+<script src="js/verify.js">
+</script>
+</body>
+</html>
