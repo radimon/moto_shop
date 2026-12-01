@@ -22,7 +22,7 @@ async function busy(button, action) {
 function run(action) { return Promise.resolve().then(action).catch(err => { notice(err.message); const loading = $("#loading"); if (loading) loading.remove(); }); }
 function empty(message, href = "index.html", title = "瀏覽零件") { return `<div class="empty-state"><div class="empty-symbol">＋</div><h2>${esc(message)}</h2><p>從下一步開始，為你的每趟騎乘做好準備。</p><a class="btn btn-outline-dark" href="${esc(href)}">${esc(title)}</a></div>`; }
 function options(items, key, label, prompt = "請選擇") { return `<option value="">${esc(prompt)}</option>` + items.map(i => `<option value="${esc(i[key])}">${esc(i[label])}</option>`).join(""); }
-function safeImage(url) { try { const u = new URL(url); return /^https?:$/.test(u.protocol) ? esc(u.href) : ""; } catch { return ""; } }
+function safeImage(url) { if (!url) return ""; try { const u = new URL(url, location.href); return /^https?:$/.test(u.protocol) ? esc(u.href) : ""; } catch { return ""; } }  // 相對路徑（images/parts/1.jpg）以目前頁面為基準解析
 function image(part, className = "part-image") { return `<div class="image-wrap ${className}"><span class="image-fallback">MOTO / 零件圖片</span><img src="${safeImage(part.image_url)}" alt="${esc(part.part_name)}" loading="lazy"></div>`; }
 document.addEventListener("error", event => { if (event.target.tagName === "IMG") event.target.hidden = true; }, true);
 document.addEventListener("load", event => {
