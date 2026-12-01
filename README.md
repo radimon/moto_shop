@@ -124,7 +124,7 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Copy `.env.example` to `.env` and fill in your own database credentials:
+Copy `.env.example` to `.env` and fill in your own values:
 
 ```
 DB_HOST=127.0.0.1
@@ -132,9 +132,27 @@ DB_PORT=3306
 DB_USER=root
 DB_PASSWORD=your_password_here
 DB_NAME=moto_shop
+
+JWT_SECRET=a_long_random_string
+JWT_EXPIRE_MINUTES=120
+
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=587
+SMTP_USER=
+SMTP_PASSWORD=
+SMTP_FROM_NAME=Moto Shop
 ```
 
+Generate `JWT_SECRET` with `python -c "import secrets; print(secrets.token_hex(32))"`.
+
 `.env` is listed in `.gitignore` and must never be committed.
+
+#### Email verification (Gmail SMTP)
+
+New accounts must verify their email with a 6-digit code before logging in.
+
+- **Development:** leave `SMTP_USER` empty. Codes are printed in the backend terminal as `[DEV] Verification code for ...`.
+- **Real email:** use a Gmail account with 2-Step Verification enabled, create an App Password at [myaccount.google.com/apppasswords](https://myaccount.google.com/apppasswords), then set `SMTP_USER` to the Gmail address and `SMTP_PASSWORD` to the 16-character App Password (not the normal Gmail password). Restart the backend after editing `.env`.
 
 ### 3. Run
 
