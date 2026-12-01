@@ -21,3 +21,5 @@ Thumbs.db
 
 # Office temp files
 ~$*
+
+frontend/images/parts/*.jpg
