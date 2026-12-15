@@ -26,11 +26,22 @@
 <section id="vehicles">
 <p id="loading" class="loading">正在載入車庫…</p>
 </section>
-<section class="panel">
+<template id="empty-garage">
+  <div class="empty-state">
+    <div class="empty-symbol" aria-hidden="true">＋</div>
+    <h2>車庫還沒有愛車</h2>
+    <p>填寫<span class="form-direction"></span>的表單，就能找到適用的零件。</p>
+    <button type="button" class="btn btn-outline-dark" aria-controls="vehicle-form">
+      新增第一台愛車 <span class="guide-arrow" aria-hidden="true">→</span>
+    </button>
+  </div>
+</template>
+<section class="panel" id="vehicle-panel">
 <h2>新增愛車</h2>
 <form id="vehicle-form">
 <div class="mb-3">
 <label class="form-label" for="brand">品牌</label>
+<span id="brand-guide" hidden>↓ 從這裡選擇品牌</span>
 <select class="form-select" id="brand" required>
 <option value="">載入中…</option>
 </select>

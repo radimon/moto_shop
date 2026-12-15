@@ -230,12 +230,27 @@ main {
   aspect-ratio:4/3
 }
 .image-wrap img {
-  position:relative;
+  position:absolute;
+  inset:0;
   z-index:1;
   width:100%;
   height:100%;
   object-fit:contain;
-  mix-blend-mode:multiply
+  background:white
+}
+.image-wrap img:not([hidden]) + .image-caption {
+  position:absolute;
+  bottom:8px;
+  right:8px;
+  z-index:2;
+  padding:2px 7px;
+  border-radius:4px;
+  background:rgba(255,255,255,.92);
+  color:#475a4e;
+  font-size:.75rem
+}
+.image-wrap img[hidden] + .image-caption {
+  display:none
 }
 .image-fallback {
   position:absolute;
@@ -387,6 +402,30 @@ main {
   grid-template-columns:minmax(0,1.4fr) minmax(300px,1fr);
   gap:24px;
   align-items:start
+}
+.form-direction::before { content: "右側"; }
+.guide-arrow { display: inline-block; margin-left: 6px; }
+#vehicle-panel.guiding {
+  border-color: #658412;
+  box-shadow: 0 0 0 5px #d9ef5799;
+}
+#brand-guide {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 9px;
+  border-radius: 5px;
+  background: var(--green);
+  color: var(--ink);
+  font-size: .83rem;
+  font-weight: 650;
+}
+#vehicle-panel.guiding #brand {
+  border-color: #658412;
+  box-shadow: 0 0 0 3px #d9ef5766;
+}
+@media (max-width: 991px) {
+  .form-direction::before { content: "下方"; }
+  .guide-arrow { transform: rotate(90deg); }
 }
 .vehicle-card {
   border-left:4px solid #adc83b
