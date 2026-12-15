@@ -1,8 +1,11 @@
 from datetime import datetime
+from pathlib import Path
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
+from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from db import get_connection
 from routers import admin, auth, catalog, favorites, garage, maintenance, orders, reviews
@@ -50,3 +53,26 @@ def health():
             status_code=503,
             content={"status": "error", "database": "disconnected", "detail": str(e)},
         )
+
+
+# ---------- 前端網頁 ----------
+# 讓後端同時提供 frontend/ 的網頁：只要開一個 port（8000），
+# 別台電腦或 Cloudflare Tunnel 的網址就能同時拿到網頁和 API。
+# 一定要放在檔案最後：上面的 /api/... 和 /docs 會先比對，沒對到的才交給網頁。
+FRONTEND_DIR = Path(__file__).resolve().parent.parent / "frontend"
+
+
+class FrontendFiles(StaticFiles):
+    """只提供網頁檔案；測試、工具和本機環境資料夾不對外開放。"""
+    BLOCKED = {"tests", "tools", ".runtime"}
+
+    async def get_response(self, path, scope):
+        first = path.replace("\\", "/").split("/", 1)[0]
+        # "." 是網站根目錄（/），要放行；其他 . 開頭的是隱藏檔
+        if first in self.BLOCKED or (first.startswith(".") and first != "."):
+            raise StarletteHTTPException(status_code=404)
+        return await super().get_response(path, scope)
+
+
+if FRONTEND_DIR.is_dir():
+    app.mount("/", FrontendFiles(directory=FRONTEND_DIR, html=True), name="frontend")
