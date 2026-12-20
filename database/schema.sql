@@ -271,3 +271,5 @@ FOREIGN KEY (record_id)
 REFERENCES Maintenance_records (record_id)
 ON DELETE NO ACTION
 ON UPDATE NO ACTION;
+
+CREATE INDEX idx_orders_status_created ON Orders (order_status, created_at);
