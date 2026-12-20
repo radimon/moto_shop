@@ -555,3 +555,10 @@ footer .container {
 }
 
 }
+
+/* 即時同步 */
+.live-indicator { display: inline-block; margin-left: .75rem; font-size: .8rem; color: #56650F; vertical-align: middle; }
+.live-indicator::first-letter { animation: live-pulse 2s infinite; }
+@keyframes live-pulse { 50% { opacity: .25; } }
+.flash td, .flash.status-flash { animation: row-flash 2.4s ease-out; }
+@keyframes row-flash { 0% { background: #E6F2A6; } 100% { background: transparent; } }

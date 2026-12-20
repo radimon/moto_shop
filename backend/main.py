@@ -59,7 +59,12 @@ def health():
 # 讓後端同時提供 frontend/ 的網頁：只要開一個 port（8000），
 # 別台電腦或 Cloudflare Tunnel 的網址就能同時拿到網頁和 API。
 # 一定要放在檔案最後：上面的 /api/... 和 /docs 會先比對，沒對到的才交給網頁。
-FRONTEND_DIR = Path(__file__).resolve().parent.parent / "frontend"
+# 前端資料夾：GitHub repo 裡叫 frontend/，期末交付的壓縮檔裡叫 05_frontend_app/，兩種都找
+_ROOT = Path(__file__).resolve().parent.parent
+FRONTEND_DIR = next(
+    (d for d in (_ROOT / "frontend", _ROOT / "05_frontend_app") if d.is_dir()),
+    _ROOT / "frontend",
+)
 
 
 class FrontendFiles(StaticFiles):

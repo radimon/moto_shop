@@ -68,3 +68,46 @@ async function bindBrands(brandSelect, modelSelect, brands) {
     modelSelect.innerHTML = options(models, "model_id", "model_name", "請選擇車型"); modelSelect.disabled = false;
   }));
 }
+
+// ---------- 即時同步：短輪詢 ----------
+// 每隔 ms 毫秒在背景重新呼叫 load()。分頁切到背景時暫停、回到前景立刻更新一次；
+// 上一次還沒完成就不會重複發送；離開頁面時 clearInterval，避免計時器殘留。
+function startPolling(load, ms = 5000) {
+  let running = false;
+  const tag = document.createElement("small");
+  tag.className = "live-indicator";
+  tag.textContent = `● 每 ${ms / 1000} 秒自動更新`;
+  const anchor = $("#refresh") || $("#status-filter");
+  if (anchor) anchor.insertAdjacentElement("afterend", tag);
+  const tick = async () => {
+    if (document.hidden || running) return;
+    running = true;
+    try {
+      await load();
+      tag.title = `最後更新 ${new Date().toLocaleTimeString()}`;
+    } catch (err) {
+      console.warn("自動更新失敗", err);
+    } finally {
+      running = false;
+    }
+  };
+  const timer = setInterval(tick, ms);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) tick(); });
+  window.addEventListener("pagehide", () => clearInterval(timer));
+  return timer;
+}
+
+// 比對前後兩次的訂單狀態，回傳有變化的訂單與新出現的訂單
+function orderChanges(previous, orders) {
+  if (!previous) return { changed: [], added: [] };
+  return {
+    changed: orders.filter(o => previous[o.order_id] && previous[o.order_id] !== o.order_status),
+    added: orders.filter(o => !(o.order_id in previous)),
+  };
+}
+function statusMap(orders) { return Object.fromEntries(orders.map(o => [o.order_id, o.order_status])); }
+function flashRows(ids) {
+  ids.forEach(id => document.querySelectorAll(`[data-row="${id}"]`).forEach(el => {
+    el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");
+  }));
+}
