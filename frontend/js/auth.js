@@ -14,7 +14,9 @@ function loginDestination() {
   return /^(index|part|cart|garage|maintenance|orders|order|me|favorites|admin-orders|admin-parts)\.html(?:\?[^#\\]*)?$/.test(next) ? next : "index.html";
 }
 function logout() {
-  localStorage.removeItem("token"); localStorage.removeItem("user"); location.href = "index.html";
+  localStorage.removeItem("token"); localStorage.removeItem("user");
+  clearCart();
+  location.href = "index.html";
 }
 function requireLogin() { if (!isLoggedIn()) { redirectLogin(); return false; } return true; }
 function requireAdmin() { if (!requireLogin()) return false; if (!isAdmin()) { location.href = "index.html"; return false; } return true; }
